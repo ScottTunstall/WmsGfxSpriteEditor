@@ -56,6 +56,9 @@ namespace WmsGfxSpriteEditor.Sprites
         /// Returns a string representation of the sprite information
         /// </summary>
         /// <returns>A string containing the sprite name, offset, and dimensions</returns>
-        public override string ToString() => $"{Name} (0x{Offset:X4}) [{WidthInPixels}x{Height}]";
+        public override string ToString()
+        {
+            return $"{Name} (0x{Offset:X4}) [{WidthInPixels}x{Height}]";
+        }
     }
 }

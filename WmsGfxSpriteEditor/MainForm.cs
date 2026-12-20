@@ -1059,14 +1059,7 @@ namespace WmsGfxSpriteEditor
             mnuSpriteGotoNextSprite.Enabled = spriteIndex < AvailableSprites.Count - 1;
             mnuSprite.Enabled = mnuSprite.DropDownItems.Any(item => item.Enabled);
 
-            if (haveSpriteInfo)
-            {
-                ActiveSprite = CreateSpriteFromRomData();
-            }
-            else
-            {
-                ActiveSprite = null;
-            }
+            ActiveSprite = haveSpriteInfo ? CreateSpriteFromRomData() : null;
 
             UpdateStatusBarSpriteInfo();
         }

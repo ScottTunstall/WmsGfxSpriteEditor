@@ -4,7 +4,7 @@ namespace WmsGfxSpriteEditor.Roms
     {
         string RomSetName { get; }
 
-        public RomFileAuditInfo Audit(string folderPath);
+        RomFileAuditInfo Audit(string folderPath);
 
         /// <summary>
         /// Loads ROM files from the specified folder into a <see cref="RomData"/> object.
