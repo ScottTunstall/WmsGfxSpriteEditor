@@ -13,6 +13,7 @@ namespace WmsGfxSpriteEditor.Controls
         // Required services
 
         private ISprite? _sprite;
+        private Color[]? _displayPalette;
 
         private Color _gridColor = Color.Gray;
         private int _zoomLevel = 1;
@@ -69,6 +70,30 @@ namespace WmsGfxSpriteEditor.Controls
                 _sprite = value;
                 UpdateSizeForZoom();
                 Invalidate();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the colours to show the sprite in, or null to show it in its own palette.
+        /// This only affects what is drawn on screen. The sprite's palette is not changed.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Color[]? DisplayPalette
+        {
+            get => _displayPalette;
+            set
+            {
+                Color[]? oldPalette = _displayPalette ?? _sprite?.Palette;
+                _displayPalette = value;
+                Color[]? newPalette = _displayPalette ?? _sprite?.Palette;
+
+                // Colour cycling sets this many times a second, so don't redraw a sprite that will look the same.
+                if (_sprite?.IsAffectedByPaletteChange(oldPalette!, newPalette!) == true)
+                {
+                    Invalidate();
+                }
             }
         }
 
@@ -162,6 +187,7 @@ namespace WmsGfxSpriteEditor.Controls
                 SpriteRenderer.RenderSpriteWithoutGrid(
                     pe.Graphics,
                     _sprite,
+                    _displayPalette,
                     _zoomLevel * CellSize,
                     new(Point.Empty, Size)
                     );
@@ -171,6 +197,7 @@ namespace WmsGfxSpriteEditor.Controls
                 SpriteRenderer.RenderSpriteWithGrid(
                     pe.Graphics,
                     _sprite,
+                    _displayPalette,
                     _zoomLevel * CellSize,
                     _gridColor,
                     new(Point.Empty, Size));
