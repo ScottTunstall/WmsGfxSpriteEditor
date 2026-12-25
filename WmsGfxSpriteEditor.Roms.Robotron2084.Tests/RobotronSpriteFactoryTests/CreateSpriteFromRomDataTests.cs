@@ -6,6 +6,10 @@ namespace WmsGfxSpriteEditor.Roms.Robotron2084.Tests.RobotronSpriteFactoryTests
 {
     public sealed class CreateSpriteFromRomDataTests
     {
+        private const int SpriteIndex = 5;
+        private const int SpriteHeight = 3;
+        private const string SpriteName = "sprite";
+
         private static readonly Color[] _palette = [Color.Black, Color.White];
 
         [Fact]
@@ -13,10 +17,10 @@ namespace WmsGfxSpriteEditor.Roms.Robotron2084.Tests.RobotronSpriteFactoryTests
         {
             using RomData romData = TestRomData.Create(new byte[10]);
 
-            ISprite sprite = new RobotronSpriteFactory().CreateSpriteFromRomData(romData, new SpriteInfo(5, "sprite", 1, 2, 3, 4), _palette);
+            ISprite sprite = new RobotronSpriteFactory().CreateSpriteFromRomData(romData, new SpriteInfo(SpriteIndex, SpriteName, 1, 2, SpriteHeight, 4), _palette);
 
-            Assert.Equal(5, sprite.SpriteIndex);
-            Assert.Equal(new Size(4, 3), sprite.Size);
+            Assert.Equal(SpriteIndex, sprite.SpriteIndex);
+            Assert.Equal(new Size(4, SpriteHeight), sprite.Size);
             Assert.Same(_palette, sprite.Palette);
         }
 
@@ -25,7 +29,7 @@ namespace WmsGfxSpriteEditor.Roms.Robotron2084.Tests.RobotronSpriteFactoryTests
         {
             byte[] bytes = new byte[10];
             using RomData romData = TestRomData.Create(bytes);
-            ISprite sprite = new RobotronSpriteFactory().CreateSpriteFromRomData(romData, new SpriteInfo(0, "sprite", 1, 2, 3, 4), _palette);
+            ISprite sprite = new RobotronSpriteFactory().CreateSpriteFromRomData(romData, new SpriteInfo(0, SpriteName, 1, 2, SpriteHeight, 4), _palette);
 
             sprite.SetPixelByPaletteIndex(0, 0, 0xF);
 
@@ -37,7 +41,7 @@ namespace WmsGfxSpriteEditor.Roms.Robotron2084.Tests.RobotronSpriteFactoryTests
         {
             using RomData romData = TestRomData.Create(new byte[10]);
 
-            Assert.Throws<ArgumentException>(() => new RobotronSpriteFactory().CreateSpriteFromRomData(romData, new SpriteInfo(0, "sprite", 1, 2, 3, 4), []));
+            Assert.Throws<ArgumentException>(() => new RobotronSpriteFactory().CreateSpriteFromRomData(romData, new SpriteInfo(0, SpriteName, 1, 2, SpriteHeight, 4), []));
         }
     }
 }

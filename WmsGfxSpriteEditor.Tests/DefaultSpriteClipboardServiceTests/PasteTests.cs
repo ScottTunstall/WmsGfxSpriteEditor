@@ -6,17 +6,20 @@ namespace WmsGfxSpriteEditor.Tests.DefaultSpriteClipboardServiceTests
 {
     public sealed class PasteTests
     {
+        private const string BitmapRow1 = "ABCD";
+        private const string BitmapRow2 = "EF01";
+
         [StaFact]
         public void Should_ReplaceSpriteWithPicture_When_ClipboardHasCompatiblePicture()
         {
             using ClipboardBackup backup = new();
-            using Bitmap bitmap = TestSprite.CreateBitmap("ABCD", "EF01");
+            using Bitmap bitmap = TestSprite.CreateBitmap(BitmapRow1, BitmapRow2);
             Clipboard.SetImage(bitmap);
             Sprite4Bpp sprite = TestSprite.Create("1234", "5678");
 
             ClipboardRetry.Run(() => new DefaultSpriteClipboardService(new History.History()).Paste(sprite));
 
-            Assert.Equal(["ABCD", "EF01"], sprite.GetRows());
+            Assert.Equal([BitmapRow1, BitmapRow2], sprite.GetRows());
         }
 
         [StaFact]

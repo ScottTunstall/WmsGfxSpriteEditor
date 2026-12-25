@@ -6,6 +6,7 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests.MagnificationPanelTests
     {
         private const int WheelUp = 120;
         private const int WheelDown = -120;
+        private const int InitialZoomLevel = 5;
 
         [WinFormsTheory]
         [InlineData(5, WheelUp, 6)]
@@ -27,12 +28,12 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests.MagnificationPanelTests
         public void Should_KeepZoomLevel_When_CtrlIsNotPressed()
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
-            form.ZoomLevel = 5;
+            form.ZoomLevel = InitialZoomLevel;
             using ControlKey controlKey = ControlKey.Release();
 
             form.MagnificationPanel.RaiseMouseWheel(WheelUp);
 
-            Assert.Equal(5, form.ZoomLevel);
+            Assert.Equal(InitialZoomLevel, form.ZoomLevel);
         }
 
         [WinFormsFact]

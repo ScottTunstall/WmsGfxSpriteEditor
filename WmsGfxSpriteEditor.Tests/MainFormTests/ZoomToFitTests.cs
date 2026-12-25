@@ -4,6 +4,8 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
 {
     public sealed class ZoomToFitTests
     {
+        private const int MaxZoomLevel = 32;
+
         [WinFormsFact]
         public void Should_ZoomToFitWholeSprite_When_SpriteIsActive()
         {
@@ -20,19 +22,19 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
 
         [WinFormsTheory]
         [InlineData(5)]
-        [InlineData(32)] // already at the highest level
+        [InlineData(MaxZoomLevel)] // already at the highest level
         public void Should_StopAtHighestZoomLevel_When_WindowIsMuchBiggerThanSprite(int zoomLevel)
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
             form.ZoomLevel = zoomLevel;
             form.MagnificationPanel.Dock = DockStyle.None;
             form.MagnificationPanel.Size = new Size(4000, 4000);
-            Assert.True(form.GetZoomLevelThatFits() > 32);
+            Assert.True(form.GetZoomLevelThatFits() > MaxZoomLevel);
 
             form.ZoomToFit();
 
-            Assert.Equal(32, form.ZoomLevel);
-            Assert.Equal(32, form.SpriteDisplay.ZoomLevel);
+            Assert.Equal(MaxZoomLevel, form.ZoomLevel);
+            Assert.Equal(MaxZoomLevel, form.SpriteDisplay.ZoomLevel);
         }
     }
 }

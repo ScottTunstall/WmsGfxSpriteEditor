@@ -5,6 +5,8 @@ namespace WmsGfxSpriteEditor.Tests.DefaultPaletteClipboardServiceTests
 {
     public sealed class CopyAsRGBStringTests
     {
+        private const string ExpectedRgbText = "240,0,10";
+
         [StaFact]
         public void Should_CopyAndReturnDecimalText_When_ColourIsGiven()
         {
@@ -12,8 +14,8 @@ namespace WmsGfxSpriteEditor.Tests.DefaultPaletteClipboardServiceTests
 
             string text = new DefaultPaletteClipboardService().CopyAsRGBString(Color.FromArgb(240, 0, 10));
 
-            Assert.Equal("240,0,10", text);
-            Assert.Equal("240,0,10", ClipboardRetry.GetText());
+            Assert.Equal(ExpectedRgbText, text);
+            Assert.Equal(ExpectedRgbText, ClipboardRetry.GetText());
         }
     }
 }

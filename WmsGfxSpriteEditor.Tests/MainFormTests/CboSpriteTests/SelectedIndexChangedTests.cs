@@ -5,14 +5,16 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests.CboSpriteTests
 {
     public sealed class SelectedIndexChangedTests
     {
+        private const int ThirdSpriteIndex = 2;
+
         [WinFormsFact]
         public void Should_SelectSprite_When_SpriteIsPickedInDropdown()
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
 
-            form.SpriteComboBox.SelectedIndex = 2;
+            form.SpriteComboBox.SelectedIndex = ThirdSpriteIndex;
 
-            Assert.Equal(2, form.ActiveSpriteInfo!.Index);
+            Assert.Equal(ThirdSpriteIndex, form.ActiveSpriteInfo!.Index);
             Assert.Equal(TestRom.ThirdSpriteRows, form.ActiveSprite!.GetRows());
         }
     }

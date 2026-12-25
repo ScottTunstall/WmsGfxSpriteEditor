@@ -4,6 +4,8 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests.MnuViewAutoZoomToWindowTests
 {
     public sealed class ClickTests
     {
+        private const int InitialZoomLevel = 2;
+
         [WinFormsFact]
         public void Should_ZoomToFit_When_TurnedOn()
         {
@@ -20,11 +22,11 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests.MnuViewAutoZoomToWindowTests
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
             form.ClickItem("mnuViewAutoZoomToWindow");
-            form.ZoomLevel = 2;
+            form.ZoomLevel = InitialZoomLevel;
 
             form.ClickItem("mnuViewAutoZoomToWindow");
 
-            Assert.Equal(2, form.ZoomLevel);
+            Assert.Equal(InitialZoomLevel, form.ZoomLevel);
         }
     }
 }

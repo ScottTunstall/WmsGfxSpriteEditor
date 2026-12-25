@@ -5,18 +5,21 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
 {
     public sealed class ShowColourPickerDialogTests
     {
+        private const int ActivePaletteIndex = 5;
+        private const int SelectedPaletteIndex = 1;
+
         [WinFormsFact]
         public void Should_ShowPaletteWithActiveColourSelected_When_DialogHasNotBeenShown()
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
-            form.ActivePaletteIndex = 5;
+            form.ActivePaletteIndex = ActivePaletteIndex;
 
             form.ShowColourPickerDialog();
 
             ColorPickerDialog dialog = form.ColourPickerDialog!;
             Assert.True(dialog.Visible);
             Assert.Same(form.ActivePalette, dialog.Palette);
-            Assert.Equal(5, dialog.SelectedPaletteIndex);
+            Assert.Equal(ActivePaletteIndex, dialog.SelectedPaletteIndex);
         }
 
         [WinFormsFact]
@@ -25,10 +28,10 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
             form.ShowColourPickerDialog();
 
-            form.ColourPickerDialog!.GetColourPickerPanel().ClickColour(1);
+            form.ColourPickerDialog!.GetColourPickerPanel().ClickColour(SelectedPaletteIndex);
 
-            Assert.Equal(1, form.ActivePaletteIndex);
-            Assert.Equal(form.ActivePalette[1], form.ActivePaletteColour);
+            Assert.Equal(SelectedPaletteIndex, form.ActivePaletteIndex);
+            Assert.Equal(form.ActivePalette[SelectedPaletteIndex], form.ActivePaletteColour);
         }
 
         [WinFormsFact]

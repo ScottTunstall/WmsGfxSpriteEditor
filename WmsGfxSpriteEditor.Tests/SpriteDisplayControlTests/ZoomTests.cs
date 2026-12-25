@@ -5,6 +5,8 @@ namespace WmsGfxSpriteEditor.Tests.SpriteDisplayControlTests
 {
     public sealed class ZoomTests
     {
+        private const int RequestedZoomLevel = 9;
+
         // At zoom level 1, each pixel of the sprite is 8 pixels wide and high on screen: 32x24 for this 4x3 sprite
         [WinFormsTheory]
         [InlineData(320, 240, 10)]
@@ -44,9 +46,9 @@ namespace WmsGfxSpriteEditor.Tests.SpriteDisplayControlTests
         {
             using SpriteDisplayControl control = new() { Sprite = TestSprite.Create("1234", "5678", "9ABC") };
 
-            control.Zoom(new Size(320, 240), 9);
+            control.Zoom(new Size(320, 240), RequestedZoomLevel);
 
-            Assert.Equal(9, control.ZoomLevel);
+            Assert.Equal(RequestedZoomLevel, control.ZoomLevel);
         }
 
         [WinFormsFact]

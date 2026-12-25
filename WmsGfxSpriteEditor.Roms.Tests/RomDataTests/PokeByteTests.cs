@@ -4,15 +4,17 @@ namespace WmsGfxSpriteEditor.Roms.Tests.RomDataTests
 {
     public sealed class PokeByteTests
     {
+        private const byte NewByteValue = 99;
+
         [Fact]
         public void Should_ChangeOnlyThatByte_When_OffsetIsGiven()
         {
             byte[] bytes = [1, 2, 3];
             using RomData romData = TestRomData.Create(bytes);
 
-            romData.PokeByte(1, 99);
+            romData.PokeByte(1, NewByteValue);
 
-            Assert.Equal([1, 99, 3], bytes);
+            Assert.Equal([1, NewByteValue, 3], bytes);
         }
     }
 }

@@ -6,16 +6,21 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
 {
     public sealed class SetStateFromHistoryTests
     {
+        private const int SnapshotSpriteIndex = 1;
+        private const string SnapshotRow1 = "AAAA";
+        private const string SnapshotRow2 = "BBBB";
+        private const string SnapshotRow3 = "CCCC";
+
         [WinFormsFact]
         public void Should_RestoreSprite_When_ItemIsSnapshot()
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
-            byte[] pixelData = TestSprite.GetPixelData("AAAA", "BBBB", "CCCC");
+            byte[] pixelData = TestSprite.GetPixelData(SnapshotRow1, SnapshotRow2, SnapshotRow3);
 
-            form.SetStateFromHistory(HistoryItem.CreateSpritePixelDataChangedHistoryItem(pixelData, 0, 1));
+            form.SetStateFromHistory(HistoryItem.CreateSpritePixelDataChangedHistoryItem(pixelData, 0, SnapshotSpriteIndex));
 
-            Assert.Equal(1, form.ActiveSpriteInfo!.Index);
-            Assert.Equal(["AAAA", "BBBB", "CCCC"], form.ActiveSprite!.GetRows());
+            Assert.Equal(SnapshotSpriteIndex, form.ActiveSpriteInfo!.Index);
+            Assert.Equal([SnapshotRow1, SnapshotRow2, SnapshotRow3], form.ActiveSprite!.GetRows());
         }
 
         [WinFormsFact]

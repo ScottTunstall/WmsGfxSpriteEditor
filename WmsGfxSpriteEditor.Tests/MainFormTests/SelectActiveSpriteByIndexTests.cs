@@ -5,15 +5,17 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
 {
     public sealed class SelectActiveSpriteByIndexTests
     {
+        private const int ThirdSpriteIndex = 2;
+
         [WinFormsFact]
         public void Should_SelectSpriteAndUpdateDropdown_When_ControlsAreSynced()
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
 
-            form.SelectActiveSpriteByIndex(2);
+            form.SelectActiveSpriteByIndex(ThirdSpriteIndex);
 
             Assert.Equal(TestRom.ThirdSpriteRows, form.ActiveSprite!.GetRows());
-            Assert.Equal(2, form.SpriteComboBox.SelectedIndex);
+            Assert.Equal(ThirdSpriteIndex, form.SpriteComboBox.SelectedIndex);
         }
 
         [WinFormsFact]
@@ -21,7 +23,7 @@ namespace WmsGfxSpriteEditor.Tests.MainFormTests
         {
             using TestableMainForm form = TestableMainForm.CreateWithRomLoaded();
 
-            form.SelectActiveSpriteByIndex(2, false);
+            form.SelectActiveSpriteByIndex(ThirdSpriteIndex, false);
 
             Assert.Equal(TestRom.ThirdSpriteRows, form.ActiveSprite!.GetRows());
             Assert.Equal(0, form.SpriteComboBox.SelectedIndex);

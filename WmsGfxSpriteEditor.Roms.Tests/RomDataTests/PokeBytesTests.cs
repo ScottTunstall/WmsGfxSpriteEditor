@@ -4,15 +4,19 @@ namespace WmsGfxSpriteEditor.Roms.Tests.RomDataTests
 {
     public sealed class PokeBytesTests
     {
+        private const byte FirstByteToWrite = 97;
+        private const byte SecondByteToWrite = 98;
+        private const byte ThirdByteToWrite = 99;
+
         [Fact]
         public void Should_ChangeOnlyThoseBytes_When_OffsetIsGiven()
         {
             byte[] bytes = [1, 2, 3, 4, 5];
             using RomData romData = TestRomData.Create(bytes);
 
-            romData.PokeBytes(1, [97, 98, 99]);
+            romData.PokeBytes(1, [FirstByteToWrite, SecondByteToWrite, ThirdByteToWrite]);
 
-            Assert.Equal([1, 97, 98, 99, 5], bytes);
+            Assert.Equal([1, FirstByteToWrite, SecondByteToWrite, ThirdByteToWrite, 5], bytes);
         }
 
         [Fact]
@@ -20,7 +24,7 @@ namespace WmsGfxSpriteEditor.Roms.Tests.RomDataTests
         {
             using RomData romData = TestRomData.Create(1, 2, 3);
 
-            Assert.Throws<ArgumentException>(() => romData.PokeBytes(1, [97, 98, 99]));
+            Assert.Throws<ArgumentException>(() => romData.PokeBytes(1, [FirstByteToWrite, SecondByteToWrite, ThirdByteToWrite]));
         }
     }
 }

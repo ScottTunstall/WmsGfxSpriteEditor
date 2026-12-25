@@ -6,15 +6,18 @@ namespace WmsGfxSpriteEditor.Sprites.Tests.SetSpritePixelsFromBitmapCommandTests
 {
     public sealed class ExecuteTests
     {
+        private const string BitmapRow1 = "ABCD";
+        private const string BitmapRow2 = "EF01";
+
         [Fact]
         public void Should_ReplaceWholeSprite_When_BitmapIsTheSameSize()
         {
             Sprite4Bpp sprite = TestSprite.Create("1234", "5678");
-            using Bitmap bitmap = TestSprite.CreateBitmap("ABCD", "EF01");
+            using Bitmap bitmap = TestSprite.CreateBitmap(BitmapRow1, BitmapRow2);
 
             new SetSpritePixelsFromBitmapCommand(new History.History()).Execute(bitmap, sprite);
 
-            Assert.Equal(["ABCD", "EF01"], sprite.GetRows());
+            Assert.Equal([BitmapRow1, BitmapRow2], sprite.GetRows());
         }
 
         [Fact]
