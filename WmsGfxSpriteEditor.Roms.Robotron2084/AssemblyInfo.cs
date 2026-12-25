@@ -1,3 +1,3 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("WmsGfxSpriteEditor.UnitTests")]
+[assembly: InternalsVisibleTo("WmsGfxSpriteEditor.Roms.Robotron2084.Tests")]

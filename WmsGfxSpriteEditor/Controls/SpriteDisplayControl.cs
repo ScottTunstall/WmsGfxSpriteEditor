@@ -151,8 +151,13 @@ namespace WmsGfxSpriteEditor.Controls
         /// Sets the zoom level so the sprite fits best in the given available size.
         /// </summary>
         /// <param name="size">The available size to fit the sprite into.</param>
-        public void Zoom(Size size)
+        /// <param name="maxZoomLevel">The highest zoom level to use, however much space there is.</param>
+        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public void Zoom(Size size, int maxZoomLevel)
         {
+            ArgumentOutOfRangeException.ThrowIfLessThan(maxZoomLevel, 1);
+
             if (size.Width <= 0 || size.Height <= 0)
             {
                 throw new ArgumentException("Invalid size", nameof(size));
@@ -166,7 +171,7 @@ namespace WmsGfxSpriteEditor.Controls
             // Calculate the maximum zoom level that fits the sprite in the available size
             int zoomX = size.Width / (_sprite.Width * CellSize);
             int zoomY = size.Height / (_sprite.Height * CellSize);
-            ZoomLevel = Math.Max(1, Math.Min(zoomX, zoomY));
+            ZoomLevel = Math.Clamp(Math.Min(zoomX, zoomY), 1, maxZoomLevel);
         }
 
         /// <summary>

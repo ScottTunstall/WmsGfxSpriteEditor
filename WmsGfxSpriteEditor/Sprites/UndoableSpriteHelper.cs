@@ -33,15 +33,21 @@ namespace WmsGfxSpriteEditor.Sprites
         }
 
         /// <summary>
-        /// Take a snapshot of the sprite's pixel data, if it has changed
+        /// Take a snapshot of the sprite's pixel data, unless the current history item is already the same
         /// </summary>
-        /// <param name="sprite"></param>
+        /// <param name="sprite">The sprite to snapshot.</param>
         public void SnapshotPixelData(ISprite sprite)
         {
-            HistoryItem? historyItem = _history.Last(x => x.SpriteIndex == sprite.SpriteIndex && x.OperationType == OperationType.SpritePixelDataSnapshot);
+            // Only the current item counts. If another sprite has been changed since this one was last saved, this one must be saved
+            // again, or undoing its next change would go back to the other sprite instead.
+            HistoryItem? currentItem = _history.Last(_ => true);
             UInt128 spriteHash = sprite.GetPixelDataHash();
 
-            if (historyItem == null || historyItem.PixelDataHash != spriteHash)
+            bool isAlreadySaved = currentItem?.OperationType == OperationType.SpritePixelDataSnapshot
+                && currentItem.SpriteIndex == sprite.SpriteIndex
+                && currentItem.PixelDataHash == spriteHash;
+
+            if (!isAlreadySaved)
             {
                 _history.Add(HistoryItem.CreateSpritePixelDataChangedHistoryItem(sprite.ClonePixelData(), spriteHash, sprite.SpriteIndex));
             }

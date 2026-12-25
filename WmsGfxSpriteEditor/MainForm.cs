@@ -716,6 +716,10 @@ namespace WmsGfxSpriteEditor
 
         #region EDIT MENU INVOKED FUNCS
 
+        /// <summary>
+        /// Undoes the last edit. If the sprite that was edited isn't the active one, this only switches to it, so that the user can
+        /// see the sprite before the edit is undone.
+        /// </summary>
         protected void Undo()
         {
             ThrowIfNoHistory();
@@ -725,10 +729,25 @@ namespace WmsGfxSpriteEditor
                 throw new InvalidOperationException("No history item to undo.");
             }
 
-            HistoryItem? item = History.Back();
-            SetStateFromHistory(item!);
+            // Where the history goes from one sprite to another there is no edit to undo
+            while (History.CanGoBack && GetHistorySpriteIndex(History.Index - 1) != GetHistorySpriteIndex(History.Index))
+            {
+                History.Back();
+            }
+
+            if (!History.CanGoBack || SwitchToSpriteInHistory())
+            {
+                OnSpritePixelsMaybeChanged();
+                return;
+            }
+
+            SetStateFromHistory(History.Back());
         }
 
+        /// <summary>
+        /// Makes the last edit that was undone again. If the sprite that was edited isn't the active one, this only switches to it,
+        /// as <see cref="Undo"/> does.
+        /// </summary>
         protected void Redo()
         {
             ThrowIfNoHistory();
@@ -738,8 +757,19 @@ namespace WmsGfxSpriteEditor
                 throw new InvalidOperationException("No history item to redo.");
             }
 
-            HistoryItem item = History.Forward()!;
-            SetStateFromHistory(item!);
+            // Where the history goes from one sprite to another there is no edit to redo
+            while (History.CanGoForward && GetHistorySpriteIndex(History.Index + 1) != GetHistorySpriteIndex(History.Index))
+            {
+                History.Forward();
+            }
+
+            if (!History.CanGoForward || SwitchToSpriteInHistory())
+            {
+                OnSpritePixelsMaybeChanged();
+                return;
+            }
+
+            SetStateFromHistory(History.Forward());
         }
 
         protected void CopySpriteToClipboard()
@@ -763,7 +793,7 @@ namespace WmsGfxSpriteEditor
 
         protected void ZoomToFit()
         {
-            spriteDisplay.Zoom(magnificationPanel.ClientSize);
+            spriteDisplay.Zoom(magnificationPanel.ClientSize, MaxZoomLevel);
             ZoomLevel = spriteDisplay.ZoomLevel;
         }
 
@@ -1020,6 +1050,27 @@ namespace WmsGfxSpriteEditor
 
         #region HISTORY
 
+        private int GetHistorySpriteIndex(int historyIndex)
+        {
+            return History!.Last(_ => true, historyIndex)!.SpriteIndex;
+        }
+
+        /// <summary>
+        /// Makes the sprite of the current history item the active one.
+        /// </summary>
+        /// <returns>True if a different sprite was active; otherwise, false.</returns>
+        private bool SwitchToSpriteInHistory()
+        {
+            int spriteIndex = GetHistorySpriteIndex(History!.Index);
+            if (ActiveSpriteInfo?.Index == spriteIndex)
+            {
+                return false;
+            }
+
+            SelectActiveSpriteByIndex(spriteIndex);
+            return true;
+        }
+
         protected virtual void SetStateFromHistory(HistoryItem item)
         {
             if (item.OperationType == OperationType.SpritePixelDataSnapshot)
@@ -1104,6 +1155,11 @@ namespace WmsGfxSpriteEditor
             mnuViewPalette.Enabled = true;
             btnShowPalette.Enabled = true;
 
+            if (_colorPickerDialog?.IsDisposed == false)
+            {
+                _colorPickerDialog.Palette = ActivePalette;
+            }
+
             ActivePaletteIndex = 0;
         }
 
@@ -1117,6 +1173,11 @@ namespace WmsGfxSpriteEditor
             mnuCopySelectedColourRgb.Enabled = true;
 
             ActivePaletteColour = ActivePalette[ActivePaletteIndex];
+
+            if (_colorPickerDialog?.IsDisposed == false)
+            {
+                _colorPickerDialog.SelectedPaletteIndex = ActivePaletteIndex;
+            }
         }
 
         protected virtual void OnColourPickerDialogShown()
