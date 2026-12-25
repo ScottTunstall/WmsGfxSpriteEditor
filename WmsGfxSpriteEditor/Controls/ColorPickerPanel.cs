@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using WmsGfxSpriteEditor.Extensions;
 
 namespace WmsGfxSpriteEditor.Controls
 {
@@ -26,6 +27,11 @@ namespace WmsGfxSpriteEditor.Controls
 
         public event EventHandler? SelectedColorChanged;
 
+        /// <summary>
+        /// Event fired when <see cref="CurrentColor"/> may have changed.
+        /// </summary>
+        public event EventHandler? CurrentColorChanged;
+
         [EditorBrowsable(EditorBrowsableState.Always)]
         [Browsable(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -41,6 +47,7 @@ namespace WmsGfxSpriteEditor.Controls
                 }
 
                 _pictureBox.Invalidate();
+                OnCurrentColorChanged();
             }
         }
 
@@ -54,6 +61,7 @@ namespace WmsGfxSpriteEditor.Controls
             {
                 _selectedPaletteIndex = value;
                 _pictureBox.Invalidate();
+                OnCurrentColorChanged();
             }
         }
 
@@ -78,6 +86,13 @@ namespace WmsGfxSpriteEditor.Controls
         [EditorBrowsable(EditorBrowsableState.Never)]
         [Browsable(false)]
         public Color? SelectedColor => (_selectedPaletteIndex >= 0 && _selectedPaletteIndex < _palette.Length) ? _palette[_selectedPaletteIndex] : null;
+
+        /// <summary>
+        /// Gets the color under the mouse or, if the mouse isn't over a color, the selected color.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [Browsable(false)]
+        public Color? CurrentColor => (_hoveredIndex >= 0 && _hoveredIndex < _palette.Length) ? _palette[_hoveredIndex] : SelectedColor;
 
         [EditorBrowsable(EditorBrowsableState.Always)]
         [Browsable(true)]
@@ -136,13 +151,14 @@ namespace WmsGfxSpriteEditor.Controls
             {
                 _hoveredIndex = idx;
                 _pictureBox.Invalidate();
+                OnCurrentColorChanged();
             }
 
             if (idx >= 0 && idx < _palette.Length)
             {
                 Cursor = System.Windows.Forms.Cursors.Hand;
                 Color c = _palette[idx];
-                string hex = $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+                string hex = c.ToHexString();
                 string dec = $"R:{c.R}, G:{c.G}, B:{c.B}";
                 _toolTip.SetToolTip(_pictureBox, $"{hex}\n{dec}");
             }
@@ -159,6 +175,12 @@ namespace WmsGfxSpriteEditor.Controls
             Cursor = System.Windows.Forms.Cursors.Default;
             _toolTip.SetToolTip(_pictureBox, string.Empty);
             _pictureBox.Invalidate();
+            OnCurrentColorChanged();
+        }
+
+        private void OnCurrentColorChanged()
+        {
+            CurrentColorChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void PictureBox_MouseClick(object? sender, MouseEventArgs e)
