@@ -37,7 +37,7 @@ namespace WmsGfxSpriteEditor
         private readonly Stopwatch _colourCyclingStopwatch = new();
 
         // Only in the View menu while a ROM set that has colour cycling is loaded. See UpdateRomSpecificMenuItems.
-        private readonly ToolStripMenuItem mnuViewColourCycling;
+        private readonly ToolStripMenuItem _mnuViewColourCycling;
 
         private Color _gridColor = Color.Gray;
 
@@ -59,12 +59,12 @@ namespace WmsGfxSpriteEditor
 
             _suppressControlChangeEvents = true;
 
-            mnuViewColourCycling = new ToolStripMenuItem("&Colour Cycling", null, mnuViewColourCycling_Click, Keys.F9)
+            _mnuViewColourCycling = new ToolStripMenuItem("&Colour Cycling", null, mnuViewColourCycling_Click, Keys.F9)
             {
-                Name = nameof(mnuViewColourCycling),
+                Name = "mnuViewColourCycling",
                 CheckOnClick = true
             };
-            components!.Add(mnuViewColourCycling);
+            components!.Add(_mnuViewColourCycling);
 
             Text = $"{Constants.AppTitle} - {Constants.NoRomsetLoaded}";
 
@@ -382,7 +382,7 @@ namespace WmsGfxSpriteEditor
 
         private void mnuViewColourCycling_Click(object? sender, EventArgs e)
         {
-            if (mnuViewColourCycling.Checked)
+            if (_mnuViewColourCycling.Checked)
             {
                 StartColourCycling();
             }
@@ -698,17 +698,17 @@ namespace WmsGfxSpriteEditor
         /// </summary>
         protected virtual void UpdateRomSpecificMenuItems()
         {
-            bool isColourCyclingInMenu = mnuView.DropDownItems.Contains(mnuViewColourCycling);
+            bool isColourCyclingInMenu = mnuView.DropDownItems.Contains(_mnuViewColourCycling);
 
             if (PaletteAnimator != null && !isColourCyclingInMenu)
             {
-                mnuView.DropDownItems.Add(mnuViewColourCycling);
+                mnuView.DropDownItems.Add(_mnuViewColourCycling);
             }
             else if (PaletteAnimator == null && isColourCyclingInMenu)
             {
                 StopColourCycling();
-                mnuViewColourCycling.Checked = false;
-                mnuView.DropDownItems.Remove(mnuViewColourCycling);
+                _mnuViewColourCycling.Checked = false;
+                mnuView.DropDownItems.Remove(_mnuViewColourCycling);
             }
         }
 
