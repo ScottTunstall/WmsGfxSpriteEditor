@@ -109,6 +109,23 @@ namespace WmsGfxSpriteEditor.Sprites
             }
         }
 
+        public bool IsAffectedByPaletteChange(Color[] oldPalette, Color[] newPalette)
+        {
+            for (int y = 0; y < Height; y++)
+            {
+                for (int x = 0; x < Width; x++)
+                {
+                    int paletteIndex = GetPaletteIndexFromPixel(x, y);
+                    if (oldPalette[paletteIndex] != newPalette[paletteIndex])
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         public void XFlip()
         {
             // No need to flip a 1px wide sprite

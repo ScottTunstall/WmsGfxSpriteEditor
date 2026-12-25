@@ -92,6 +92,14 @@ namespace WmsGfxSpriteEditor.Sprites
         void SetPixelByPaletteIndex(int x, int y, int paletteIndex);
 
         /// <summary>
+        /// Determines whether the sprite would look different if it was drawn in another palette.
+        /// </summary>
+        /// <param name="oldPalette">The palette to change from.</param>
+        /// <param name="newPalette">The palette to change to.</param>
+        /// <returns>True if any of the sprite's pixels are a different colour in the new palette; otherwise, false.</returns>
+        bool IsAffectedByPaletteChange(Color[] oldPalette, Color[] newPalette);
+
+        /// <summary>
         /// Flips the sprite horizontally.
         /// </summary>
         void XFlip();
