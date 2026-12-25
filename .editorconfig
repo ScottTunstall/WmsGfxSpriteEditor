@@ -242,3 +242,12 @@ dotnet_style_namespace_match_folder = true:suggestion
 
 # Disable CA1852 (Type 'Program' can be sealed because it has no accessible constructors and no virtual or abstract members)
 dotnet_diagnostic.CA1852.severity = none
+
+# Test projects
+[*.Tests/**.cs]
+
+# Tests are named Should_Action_When_Conditions
+dotnet_diagnostic.CA1707.severity = none
+
+# Forms made for tests are never opened in the designer
+dotnet_diagnostic.WFO1000.severity = none
