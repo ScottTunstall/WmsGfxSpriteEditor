@@ -1,20 +1,30 @@
+using WmsGfxSpriteEditor.Roms.Robotron2084.BlueLabel;
+using WmsGfxSpriteEditor.Roms.Robotron2084.MAMETieDie;
+using WmsGfxSpriteEditor.Roms.Robotron2084.WDPUTieDie;
+
 namespace WmsGfxSpriteEditor.Roms.Robotron2084.Tests.RobotronRomServiceFactoryTests
 {
     public sealed class CreateTests
     {
         [Theory]
-        [InlineData(RobotronRomSetType.BlueLabel, RobotronRomSetNames.BlueLabel)]
-        [InlineData(RobotronRomSetType.TieDieWDPU, RobotronRomSetNames.TieDieWDPU)]
-        [InlineData(RobotronRomSetType.TieDieMAME, RobotronRomSetNames.TieDieMAME)]
-        public void Should_CreateServiceForRomSet_When_RomSetTypeIsSupported(RobotronRomSetType romSetType, string expectedRomSetName)
+        [InlineData(RobotronRomSetType.BlueLabel, RobotronRomSetNames.BlueLabel, typeof(RobotronBlueLabelRomService))]
+        [InlineData(RobotronRomSetType.TieDieWDPU, RobotronRomSetNames.TieDieWDPU, typeof(RobotronWDPUTieDieRomService))]
+        [InlineData(RobotronRomSetType.TieDieMAME, RobotronRomSetNames.TieDieMAME, typeof(RobotronMAMETieDieRomService))]
+        public void Should_CreateServiceForRomSet_When_RomSetTypeIsSupported(RobotronRomSetType romSetType, string expectedRomSetName, Type expectedServiceType)
         {
-            Assert.Equal(expectedRomSetName, RobotronRomServiceFactory.Create(romSetType).RomSetName);
+            var service = RobotronRomServiceFactory.Create(romSetType);
+
+            Assert.Equal(expectedRomSetName, service.RomSetName);
+            Assert.Equal(expectedServiceType, service.GetType());
         }
 
         [Fact]
         public void Should_ThrowArgumentException_When_RomSetTypeIsNone()
         {
-            Assert.Throws<ArgumentException>(() => RobotronRomServiceFactory.Create(RobotronRomSetType.None));
+            ArgumentException exception = Assert.Throws<ArgumentException>(() => RobotronRomServiceFactory.Create(RobotronRomSetType.None));
+
+            Assert.Equal("romSetType", exception.ParamName);
+            Assert.Contains("Unsupported romSetType.", exception.Message);
         }
     }
 }
