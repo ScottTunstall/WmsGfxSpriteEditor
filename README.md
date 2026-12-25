@@ -58,6 +58,8 @@
 ## Palette Editing
 - Click the palette button or use `View > Palette` to open the palette editor.
 - Select a color to use for drawing.
+- The bottom of the palette window shows the hex value (e.g. `#F00000`) of the color under the mouse, or of the selected color when the mouse isn't over one.
+- Click **Copy Colour** to copy the selected color for use in a paint app. In Paint.NET, paste it into the Hex box of the Colors window (click **More** to see it), or onto the canvas as a swatch to use with the Color Picker tool.
 - Right-click a color for options to copy its RGB or Hex value.
 - If you are going to use a paint app to edit the sprites before pasting them back in, use Windows' inbuilt Snipping Tool to take a copy of the colour palette. That way you can paste that across too, and use it with the colour dropper.
 
