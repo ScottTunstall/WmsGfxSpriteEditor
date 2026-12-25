@@ -49,6 +49,10 @@
 - The current zoom level is displayed in the status bar.
 - The `View` menu includes an **Auto Zoom To Window** option. When enabled, the editor will automatically zoom to fit the sprite whenever you change the active sprite. This ensures you can always see the full sprite. This can be toggled on or off, and is accessible via the shortcut `Ctrl+Shift+B`.
 
+### Colour Cycling
+- Six of Robotron's sixteen colours change all the time while the game is running. Use `View > Colour Cycling` (or press `F9`) to turn this on or off in the editor, so you can see how a sprite will look in game. This menu item only appears once you have loaded a Robotron ROM set.
+- Only the sprite on screen changes colour. The palette window, and any sprites or colours you copy, always use the editor's fixed colours, so you can carry on drawing, copying and pasting while the colours cycle.
+
 ---
 
 ## Palette Editing
@@ -98,6 +102,7 @@
 | Zoom Out               | Ctrl+Minus       |
 | Auto Zoom To Window    | Ctrl+Shift+B     |
 | Show Palette           | F8               |
+| Colour Cycling         | F9               |
 
 ---
 
