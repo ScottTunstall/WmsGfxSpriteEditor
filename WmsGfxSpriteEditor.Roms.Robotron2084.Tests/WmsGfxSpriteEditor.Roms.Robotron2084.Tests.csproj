@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x86</Platforms>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- xunit.v3 runs on Microsoft.Testing.Platform, which global.json selects for "dotnet test". -->
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WmsGfxSpriteEditor.Roms.Robotron2084\WmsGfxSpriteEditor.Roms.Robotron2084.csproj" />
+  </ItemGroup>
+
+  <!-- Test helpers that are shared with the other test projects rather than copied. -->
+  <ItemGroup>
+    <Compile Include="..\WmsGfxSpriteEditor.Roms.Tests\TestHelpers\TemporaryFolder.cs" Link="TestHelpers\TemporaryFolder.cs" />
+    <Compile Include="..\WmsGfxSpriteEditor.Roms.Tests\TestHelpers\TestRomData.cs" Link="TestHelpers\TestRomData.cs" />
+  </ItemGroup>
+
+</Project>
