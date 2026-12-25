@@ -10,6 +10,7 @@ namespace WmsGfxSpriteEditor
 
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             menuStrip = new MenuStrip();
             mnuFile = new ToolStripMenuItem();
@@ -67,6 +68,7 @@ namespace WmsGfxSpriteEditor
             btnShowPalette = new ToolStripButton();
             magnificationPanel = new MagnificationPanel();
             spriteDisplay = new SpriteDisplayControl();
+            colourCyclingTimer = new System.Windows.Forms.Timer(components);
             menuStrip.SuspendLayout();
             statusStrip.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)toolStripZoomTrackBar.TrackBar).BeginInit();
@@ -589,6 +591,11 @@ namespace WmsGfxSpriteEditor
             spriteDisplay.GridCellMouseDown += spriteDisplay_GridCellMouseDown;
             spriteDisplay.GridCellMouseUp += spriteDisplay_GridCellMouseUp;
             // 
+            // colourCyclingTimer
+            // 
+            colourCyclingTimer.Interval = 10;
+            colourCyclingTimer.Tick += colourCyclingTimer_Tick;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -678,5 +685,6 @@ namespace WmsGfxSpriteEditor
         private ToolStripMenuItem mnuSpriteGotoNextSprite;
         private ToolStripMenuItem mnuSpriteGoToPreviousSprite;
         private ToolStripSeparator toolStripMenuItem3;
+        private System.Windows.Forms.Timer colourCyclingTimer;
     }
 }

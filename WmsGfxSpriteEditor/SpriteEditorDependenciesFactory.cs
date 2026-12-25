@@ -12,11 +12,14 @@ namespace WmsGfxSpriteEditor
     {
         public static SpriteEditorDependencies CreateForRobotron(RobotronRomSetType romSetTypes)
         {
+            RobotronPaletteService paletteService = new();
+            RobotronPaletteAnimator paletteAnimator = new(paletteService, Random.Shared);
+
             return romSetTypes switch
             {
-                RobotronRomSetType.BlueLabel => new SpriteEditorDependencies(new RobotronBlueLabelRomService(), new RobotronPaletteService(), new RobotronBlueLabelSpriteRepository(), new RobotronSpriteFactory(), new DefaultSpriteGridRenderer()),
-                RobotronRomSetType.TieDieWDPU => new SpriteEditorDependencies(new RobotronWDPUTieDieRomService(), new RobotronPaletteService(), new RobotronBlueLabelSpriteRepository(), new RobotronSpriteFactory(), new DefaultSpriteGridRenderer()),
-                RobotronRomSetType.TieDieMAME => new SpriteEditorDependencies(new RobotronMAMETieDieRomService(), new RobotronPaletteService(), new RobotronBlueLabelSpriteRepository(), new RobotronSpriteFactory(), new DefaultSpriteGridRenderer()),
+                RobotronRomSetType.BlueLabel => new SpriteEditorDependencies(new RobotronBlueLabelRomService(), paletteService, paletteAnimator, new RobotronBlueLabelSpriteRepository(), new RobotronSpriteFactory(), new DefaultSpriteGridRenderer()),
+                RobotronRomSetType.TieDieWDPU => new SpriteEditorDependencies(new RobotronWDPUTieDieRomService(), paletteService, paletteAnimator, new RobotronBlueLabelSpriteRepository(), new RobotronSpriteFactory(), new DefaultSpriteGridRenderer()),
+                RobotronRomSetType.TieDieMAME => new SpriteEditorDependencies(new RobotronMAMETieDieRomService(), paletteService, paletteAnimator, new RobotronBlueLabelSpriteRepository(), new RobotronSpriteFactory(), new DefaultSpriteGridRenderer()),
                 _ => throw new NotSupportedException($"Robotron ROM set type {romSetTypes} is not supported.")
             };
         }

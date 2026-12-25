@@ -30,9 +30,10 @@ namespace WmsGfxSpriteEditor.Sprites
         /// </summary>
         /// <param name="graphics">The graphics context to render to.</param>
         /// <param name="sprite">The sprite to render.</param>
+        /// <param name="overridePalette">The colours to render the sprite in, or null to use the sprite's own palette.</param>
         /// <param name="cellSize">The size of each cell in pixels.</param>
         /// <param name="clientArea">The area to render in.</param>
-        public void RenderSpriteWithoutGrid(Graphics graphics, ISprite sprite, int cellSize, Rectangle clientArea)
+        public void RenderSpriteWithoutGrid(Graphics graphics, ISprite sprite, Color[]? overridePalette, int cellSize, Rectangle clientArea)
         {
             ArgumentNullException.ThrowIfNull(sprite);
 
@@ -46,6 +47,8 @@ namespace WmsGfxSpriteEditor.Sprites
             int startX = clientArea.X;
             int startY = clientArea.Y;
 
+            Color[] palette = overridePalette ?? sprite.Palette;
+
             // Draw each pixel of the sprite
             for (int y = 0; y < sprite.Height; y++)
             {
@@ -56,7 +59,7 @@ namespace WmsGfxSpriteEditor.Sprites
                     // Draw the first pixel
                     int pixelX = startX + (x * cellSize);
                     int pixelY = startY + (y * cellSize);
-                    DrawPixel(graphics, pixelX, pixelY, sprite.Palette[paletteIndex], cellSize);
+                    DrawPixel(graphics, pixelX, pixelY, palette[paletteIndex], cellSize);
                 }
             }
         }
@@ -66,10 +69,11 @@ namespace WmsGfxSpriteEditor.Sprites
         /// </summary>
         /// <param name="graphics">The graphics context to render to.</param>
         /// <param name="sprite">The sprite to render.</param>
+        /// <param name="overridePalette">The colours to render the sprite in, or null to use the sprite's own palette.</param>
         /// <param name="cellSize">The size of each cell in pixels.</param>
         /// <param name="gridColour">The color of the grid lines.</param>
         /// <param name="clientArea">The area to render in.</param>
-        public void RenderSpriteWithGrid(Graphics graphics, ISprite sprite, int cellSize, Color gridColour, Rectangle clientArea)
+        public void RenderSpriteWithGrid(Graphics graphics, ISprite sprite, Color[]? overridePalette, int cellSize, Color gridColour, Rectangle clientArea)
         {
             // If we have no sprite data, exit without rendering anything
             if (sprite.PixelData.Length == 0)
@@ -80,6 +84,8 @@ namespace WmsGfxSpriteEditor.Sprites
             int startX = clientArea.X;
             int startY = clientArea.Y;
 
+            Color[] palette = overridePalette ?? sprite.Palette;
+
             // Draw each pixel of the sprite
             for (int y = 0; y < sprite.Height; y++)
             {
@@ -90,7 +96,7 @@ namespace WmsGfxSpriteEditor.Sprites
                     // Draw the first pixel
                     int pixelX = startX + (x * cellSize);
                     int pixelY = startY + (y * cellSize);
-                    DrawPixel(graphics, pixelX, pixelY, sprite.Palette[paletteIndex], cellSize);
+                    DrawPixel(graphics, pixelX, pixelY, palette[paletteIndex], cellSize);
 
                     // Draw grid cells around the pixels
                     DrawGridCell(graphics, pixelX, pixelY, gridColour, cellSize);

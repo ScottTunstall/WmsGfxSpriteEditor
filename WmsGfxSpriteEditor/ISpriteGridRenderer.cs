@@ -31,18 +31,20 @@ namespace WmsGfxSpriteEditor
         /// </summary>
         /// <param name="graphics">The graphics context to render to.</param>
         /// <param name="sprite">The sprite to render.</param>
+        /// <param name="overridePalette">The colours to render the sprite in, or null to use the sprite's own palette.</param>
         /// <param name="cellSize">The size of each cell in pixels.</param>
         /// <param name="clientArea">The area to render in.</param>
-        void RenderSpriteWithoutGrid(Graphics graphics, ISprite sprite, int cellSize, Rectangle clientArea);
+        void RenderSpriteWithoutGrid(Graphics graphics, ISprite sprite, Color[]? overridePalette, int cellSize, Rectangle clientArea);
 
         /// <summary>
         /// Renders a sprite with a grid to the specified graphics surface.
         /// </summary>
         /// <param name="graphics">The graphics context to render to.</param>
         /// <param name="sprite">The sprite to render.</param>
+        /// <param name="overridePalette">The colours to render the sprite in, or null to use the sprite's own palette.</param>
         /// <param name="cellSize">The size of each cell in pixels.</param>
         /// <param name="gridColour">The color of the grid lines.</param>
         /// <param name="clientArea">The area to render in.</param>
-        void RenderSpriteWithGrid(Graphics graphics, ISprite sprite, int cellSize, Color gridColour, Rectangle clientArea);
+        void RenderSpriteWithGrid(Graphics graphics, ISprite sprite, Color[]? overridePalette, int cellSize, Color gridColour, Rectangle clientArea);
     }
 }

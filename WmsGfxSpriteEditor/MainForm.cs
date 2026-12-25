@@ -5,6 +5,7 @@ using WmsGfxSpriteEditor.Dialogs;
 using WmsGfxSpriteEditor.Extensions;
 using WmsGfxSpriteEditor.History;
 using WmsGfxSpriteEditor.Palette;
+using WmsGfxSpriteEditor.Palettes;
 using WmsGfxSpriteEditor.Roms;
 using WmsGfxSpriteEditor.Roms.Commands;
 using WmsGfxSpriteEditor.Roms.Robotron2084;
@@ -32,6 +33,12 @@ namespace WmsGfxSpriteEditor
         private const int MaxZoomLevel = 32;
         private const int DefaultZoomLevel = 3;
 
+        // Measures the time between colour cycling timer ticks, as the timer itself isn't accurate enough
+        private readonly Stopwatch _colourCyclingStopwatch = new();
+
+        // Only in the View menu while a ROM set that has colour cycling is loaded. See UpdateRomSpecificMenuItems.
+        private readonly ToolStripMenuItem mnuViewColourCycling;
+
         private Color _gridColor = Color.Gray;
 
         private bool _suppressControlChangeEvents;
@@ -51,6 +58,13 @@ namespace WmsGfxSpriteEditor
             InitializeComponent();
 
             _suppressControlChangeEvents = true;
+
+            mnuViewColourCycling = new ToolStripMenuItem("&Colour Cycling", null, mnuViewColourCycling_Click, Keys.F9)
+            {
+                Name = nameof(mnuViewColourCycling),
+                CheckOnClick = true
+            };
+            components!.Add(mnuViewColourCycling);
 
             Text = $"{Constants.AppTitle} - {Constants.NoRomsetLoaded}";
 
@@ -79,6 +93,8 @@ namespace WmsGfxSpriteEditor
         protected ISpriteClipboardService? ClipboardService { get; private set; }
 
         protected IPaletteClipboardService? PaletteService { get; private set; }
+
+        protected IPaletteAnimator? PaletteAnimator { get; private set; }
 
         // This code will need to be refactored. The individual sections defined by regions will need to be extracted to separate classes.
         // For now - disable the warning about ordering of elements
@@ -364,6 +380,23 @@ namespace WmsGfxSpriteEditor
             }
         }
 
+        private void mnuViewColourCycling_Click(object? sender, EventArgs e)
+        {
+            if (mnuViewColourCycling.Checked)
+            {
+                StartColourCycling();
+            }
+            else
+            {
+                StopColourCycling();
+            }
+        }
+
+        private void colourCyclingTimer_Tick(object? sender, EventArgs e)
+        {
+            AdvanceColourCycling();
+        }
+
         #endregion VIEW MENU EVENT HANDLERS
 
         #region SPRITE MENU EVENT HANDLERS
@@ -628,6 +661,8 @@ namespace WmsGfxSpriteEditor
             RomService = editorDependencies.RomService;
             SpriteFactory = editorDependencies.SpriteFactory;
             ActivePalette = editorDependencies.PaletteService.GetPalette();
+            PaletteAnimator = editorDependencies.PaletteAnimator;
+            UpdateRomSpecificMenuItems();
 
             SpriteRenderer = editorDependencies.SpriteRenderer;
             spriteDisplay.SpriteRenderer = SpriteRenderer;
@@ -645,6 +680,25 @@ namespace WmsGfxSpriteEditor
             IsRomsetLoaded = true;
 
             OnReadyToEdit();
+        }
+
+        /// <summary>
+        /// Adds the menu items that the loaded ROM set supports, and removes the ones it doesn't.
+        /// </summary>
+        protected virtual void UpdateRomSpecificMenuItems()
+        {
+            bool isColourCyclingInMenu = mnuView.DropDownItems.Contains(mnuViewColourCycling);
+
+            if (PaletteAnimator != null && !isColourCyclingInMenu)
+            {
+                mnuView.DropDownItems.Add(mnuViewColourCycling);
+            }
+            else if (PaletteAnimator == null && isColourCyclingInMenu)
+            {
+                StopColourCycling();
+                mnuViewColourCycling.Checked = false;
+                mnuView.DropDownItems.Remove(mnuViewColourCycling);
+            }
         }
 
         #endregion FILE MENU INVOKED FUNCS
@@ -761,6 +815,34 @@ namespace WmsGfxSpriteEditor
         protected void HideColourPickerDialog()
         {
             _colorPickerDialog?.Hide();
+        }
+
+        protected void StartColourCycling()
+        {
+            ThrowIfNoPaletteAnimator();
+
+            spriteDisplay.DisplayPalette = PaletteAnimator!.GetPalette();
+            _colourCyclingStopwatch.Restart();
+            colourCyclingTimer.Start();
+        }
+
+        protected void StopColourCycling()
+        {
+            colourCyclingTimer.Stop();
+            _colourCyclingStopwatch.Reset();
+            spriteDisplay.DisplayPalette = null;
+        }
+
+        private void AdvanceColourCycling()
+        {
+            ThrowIfNoPaletteAnimator();
+
+            TimeSpan elapsed = _colourCyclingStopwatch.Elapsed;
+            _colourCyclingStopwatch.Restart();
+
+            // Only what is shown on screen cycles. The palette used for editing, copying and pasting never changes.
+            PaletteAnimator!.Advance(elapsed);
+            spriteDisplay.DisplayPalette = PaletteAnimator.GetPalette();
         }
 
         #endregion VIEW MENU INVOKED FUNCS
@@ -1207,6 +1289,16 @@ namespace WmsGfxSpriteEditor
             if (PaletteService == null)
             {
                 throw new InvalidOperationException($"{nameof(PaletteService)} is null.");
+            }
+        }
+
+        [Conditional("DEBUG")]
+        [Conditional("PRODBUGFIX")]
+        protected void ThrowIfNoPaletteAnimator()
+        {
+            if (PaletteAnimator == null)
+            {
+                throw new InvalidOperationException($"{nameof(PaletteAnimator)} is null.");
             }
         }
 
