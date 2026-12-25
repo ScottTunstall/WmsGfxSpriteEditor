@@ -10,7 +10,8 @@ namespace WmsGfxSpriteEditor.Palettes
         /// <summary>
         /// Moves the animation on.
         /// </summary>
-        /// <param name="elapsed">The time that has passed since the last call.</param>
+        /// <param name="elapsed">The time that has passed since the last call. After a long pause, some of it may be skipped.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown if <paramref name="elapsed"/> is negative.</exception>
         void Advance(TimeSpan elapsed);
 
         /// <summary>

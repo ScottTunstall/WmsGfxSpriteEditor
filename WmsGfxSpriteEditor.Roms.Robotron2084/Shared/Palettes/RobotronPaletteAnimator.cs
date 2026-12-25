@@ -24,6 +24,9 @@ namespace WmsGfxSpriteEditor.Roms.Robotron2084.Shared.Palettes
         // The arcade game changes colours in time with its 50 frames per second
         private static readonly TimeSpan _frameDuration = TimeSpan.FromMilliseconds(20);
 
+        // The most to catch up in one go, so that a long pause (such as the PC sleeping) doesn't hold up the editor
+        private static readonly TimeSpan _maxCatchUp = TimeSpan.FromSeconds(1);
+
         // COLTAB
         private static readonly byte[] _laserColours =
         [
@@ -89,7 +92,9 @@ namespace WmsGfxSpriteEditor.Roms.Robotron2084.Shared.Palettes
         /// <inheritdoc/>
         public void Advance(TimeSpan elapsed)
         {
-            _timeSinceFrame += elapsed;
+            ArgumentOutOfRangeException.ThrowIfLessThan(elapsed, TimeSpan.Zero);
+
+            _timeSinceFrame += elapsed < _maxCatchUp ? elapsed : _maxCatchUp;
 
             while (_timeSinceFrame >= _frameDuration)
             {

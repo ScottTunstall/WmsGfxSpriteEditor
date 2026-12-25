@@ -69,9 +69,9 @@ namespace WmsGfxSpriteEditor.History
         /// <inheritdoc/>
         public HistoryItem Back()
         {
-            if (Index == 0)
+            if (!CanGoBack)
             {
-                throw new InvalidOperationException($"Cannot go back, {nameof(Index)} is zero.");
+                throw new InvalidOperationException("Cannot go back, there is no earlier history item.");
             }
 
             --Index;

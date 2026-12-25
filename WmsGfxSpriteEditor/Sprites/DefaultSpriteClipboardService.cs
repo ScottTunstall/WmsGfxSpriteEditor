@@ -25,37 +25,42 @@ namespace WmsGfxSpriteEditor.Sprites
         {
             ArgumentNullException.ThrowIfNull(target);
 
-            if (!TryGetCompatibleBitmap(target, out Bitmap? bitmap, out Color[] _))
-            {
-                throw new InvalidOperationException("No compatible image in clipboard.");
-            }
+            using Bitmap bitmap = GetCompatibleBitmap(target)
+                ?? throw new InvalidOperationException("No compatible image in clipboard.");
 
-            new SetSpritePixelsFromBitmapCommand(_history).Execute(bitmap!, target);
+            new SetSpritePixelsFromBitmapCommand(_history).Execute(bitmap, target);
         }
 
         public bool HasCompatibleBitmap(ISprite target)
         {
-            return TryGetCompatibleBitmap(target, out _, out _);
-        }
-
-        private bool TryGetCompatibleBitmap(ISprite target, out Bitmap? bitmap, out Color[] palette)
-        {
             ArgumentNullException.ThrowIfNull(target);
 
-            bitmap = null;
-            palette = [];
+            using Bitmap? bitmap = GetCompatibleBitmap(target);
+            return bitmap != null;
+        }
 
+        /// <summary>
+        /// Gets the image on the clipboard, if it can be pasted into the sprite. The caller must dispose it.
+        /// </summary>
+        private static Bitmap? GetCompatibleBitmap(ISprite target)
+        {
             if (!Clipboard.ContainsImage())
             {
-                return false;
+                return null;
             }
 
-            Image clipboardImage = Clipboard.GetImage()!;
-            if (clipboardImage is not Bitmap clipboardBmp)
+            Image? clipboardImage = Clipboard.GetImage();
+            if (clipboardImage is Bitmap clipboardBmp && IsCompatible(clipboardBmp, target))
             {
-                return false;
+                return clipboardBmp;
             }
 
+            clipboardImage?.Dispose();
+            return null;
+        }
+
+        private static bool IsCompatible(Bitmap clipboardBmp, ISprite target)
+        {
             if (clipboardBmp.Width > target.Width || clipboardBmp.Height > target.Height)
             {
                 return false; // Bitmap is too big to paste into target sprite
@@ -91,14 +96,7 @@ namespace WmsGfxSpriteEditor.Sprites
             }
 
             // Check if all colours in imagePalette exist in targetPalette (order doesn't matter)
-            if (!imagePalette.All(colour => targetPaletteSet.Contains(colour)))
-            {
-                return false;
-            }
-
-            bitmap = clipboardBmp;
-            palette = imagePalette;
-            return true;
+            return imagePalette.All(colour => targetPaletteSet.Contains(colour));
         }
     }
 }

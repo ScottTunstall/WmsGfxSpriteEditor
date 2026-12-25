@@ -574,8 +574,13 @@ namespace WmsGfxSpriteEditor
 
         private void spriteDisplay_GridCellMouseUp(object sender, SpriteGridMouseEventArgs e)
         {
-            EndSpriteDrawOp();
             UpdateStatusBarGridCoordinates(e.GridCell.X, e.GridCell.Y);
+        }
+
+        // GridCellMouseUp isn't raised outside the sprite, but releasing the button there must still finish the drawing
+        private void spriteDisplay_MouseUp(object? sender, MouseEventArgs e)
+        {
+            EndSpriteDrawOp();
         }
 
         #endregion SPRITE EDITOR EVENT HANDLERS
@@ -650,6 +655,9 @@ namespace WmsGfxSpriteEditor
 
             RomSetName = romSetName;
 
+            // The active sprite's pixels are in the old ROM data, so it can't be kept, even if the same sprite is selected next
+            ActiveSpriteInfo = null;
+
             RomData?.Dispose();
             RomData = romData;
 
@@ -670,6 +678,9 @@ namespace WmsGfxSpriteEditor
             spriteDisplay.ZoomLevel = ZoomLevel;
 
             AvailableSprites = [.. editorDependencies.SpriteRepository.GetAllSprites()];
+
+            // The new history is empty, so there is nothing to undo or redo yet
+            OnSpritePixelsMaybeChanged();
 
             mnuFileSave.Enabled = true;
             cboSprite.Enabled = true;

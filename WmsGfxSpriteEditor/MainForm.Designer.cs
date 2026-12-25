@@ -590,6 +590,7 @@ namespace WmsGfxSpriteEditor
             spriteDisplay.GridCellMouseMove += spriteDisplay_GridCellMouseMove;
             spriteDisplay.GridCellMouseDown += spriteDisplay_GridCellMouseDown;
             spriteDisplay.GridCellMouseUp += spriteDisplay_GridCellMouseUp;
+            spriteDisplay.MouseUp += spriteDisplay_MouseUp;
             // 
             // colourCyclingTimer
             // 

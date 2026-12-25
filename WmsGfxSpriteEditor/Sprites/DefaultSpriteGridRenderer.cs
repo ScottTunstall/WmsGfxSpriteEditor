@@ -14,9 +14,9 @@ namespace WmsGfxSpriteEditor.Sprites
         /// <inheritdoc/>
         public GridCell GridCellFromClient(int x, int y, int cellSize, Size clientSize)
         {
-            if (x >= clientSize.Width || y >= clientSize.Height)
+            if (x < 0 || y < 0 || x >= clientSize.Width || y >= clientSize.Height)
             {
-                return default; // Out of bounds
+                return new GridCell(-1, -1); // Out of bounds. Not (0, 0), as that is the top-left cell.
             }
 
             // Calculate grid coordinates based on mouse position and zoom level

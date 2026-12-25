@@ -23,7 +23,7 @@ namespace WmsGfxSpriteEditor
         /// <param name="y">The Y pixel coordinate.</param>
         /// <param name="cellSize">The size of each cell in pixels.</param>
         /// <param name="clientSize">The size of the client area.</param>
-        /// <returns>The grid cell corresponding to the coordinates.</returns>
+        /// <returns>The grid cell corresponding to the coordinates, or (-1, -1) if they are outside the client area.</returns>
         GridCell GridCellFromClient(int x, int y, int cellSize, Size clientSize);
 
         /// <summary>
