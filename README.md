@@ -9,7 +9,8 @@
 
 ### Installation
 1. Download and run the installer from the releases section.
-2. Follow the on-screen instructions to complete installation.
+2. Follow the on-screen instructions to complete installation. You can choose which folder to install to.
+3. The app needs the **.NET 10 Desktop Runtime (x86)**. If you don't have it, the installer offers to download and install it from Microsoft for you.
 
 ## Extract ROMs to be edited to a folder
 
